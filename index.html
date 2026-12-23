@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pfännchen-Parlament</title>
+  <meta name="description" content="Alle stimmen über ihre Raclette-Pfännchen ab. Heraus kommen Rezepte, Einkaufsliste und Speisekarte für die ganze Runde.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffd257">
+  <meta property="og:title" content="Pfännchen-Parlament">
+  <meta property="og:description" content="Wähle deine Raclette-Pfännchen für unseren Abend.">
+  <meta property="og:image" content="https://yourdarwinevo.github.io/Raclette-O-Mat/img/vorschau.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/AlfaSlabOne-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#inhalt" data-sprung>Zum Inhalt</a>
+  <div class="hintergrund" aria-hidden="true"></div>
+
+  <header class="kopf">
+    <a class="marke" href="#start"><img src="img/logo.svg" alt="" width="44" height="44"><span>Pfännchen-Parlament</span></a>
+  </header>
+  <nav class="nav glas" aria-label="Hauptmenü">
+    <a href="#start">Start</a>
+    <a href="#wahl">Auswählen</a>
+    <a href="#finale">Finale</a>
+    <a href="#hilfe">Hilfe</a>
+  </nav>
+
+  <main id="inhalt" tabindex="-1">
+    <noscript><p class="panel">Diese Seite braucht JavaScript.</p></noscript>
+    <p class="panel" id="ladefehler" hidden></p>
+
+    <!-- Start -->
+    <section data-seite="start" hidden>
+      <div class="held">
+        <div class="held__bild" id="plenum"></div>
+        <h1>Jede Stimme schmilzt</h1>
+        <p class="held__text">Alle wählen ihre Raclette-Pfännchen. Daraus entstehen Rezepte, Einkaufsliste und Speisekarte für die ganze Runde.</p>
+      </div>
+      <div class="zwei">
+        <article class="panel">
+          <h2>Ich bin eingeladen</h2>
+          <p>Stell deine Lieblingspfännchen zusammen und schick sie an die Person, die den Abend plant.</p>
+          <a class="knopf knopf--haupt" href="#wahl">Pfännchen auswählen</a>
+        </article>
+        <article class="panel">
+          <h2>Ich plane den Abend</h2>
+          <form id="abend-form" autocomplete="off">
+            <label>Anlass <input name="titel" maxlength="60" placeholder="Silvester-Raclette" required></label>
+            <div class="feldreihe">
+              <label>Datum <input name="datum" type="date"></label>
+              <label>Personen <input name="personen" type="number" min="1" max="60" inputmode="numeric" placeholder="8"></label>
+            </div>
+            <label>Dein Name <input name="von" maxlength="30" autocomplete="given-name"></label>
+            <button class="knopf knopf--haupt">Einladung teilen</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- Auswahl -->
+    <section data-seite="wahl" hidden>
+      <div class="einladung panel" id="einladung" hidden></div>
+      <h1>Deine Pfännchen</h1>
+      <div class="panel werkzeug">
+        <fieldset class="segment">
+          <legend>Was isst du?</legend>
+          <div id="ernaehrung"></div>
+        </fieldset>
+        <div><p class="beschriftung" id="kat-titel">Was soll die Liste zeigen?</p>
+        <div class="chips" id="kategorien" role="group" aria-labelledby="kat-titel"></div></div>
+      </div>
+      <div id="rezepte"></div>
+
+      <section class="panel" id="eigene-bereich" aria-labelledby="eigene-titel">
+        <h2 id="eigene-titel">Eigenes Pfännchen</h2>
+        <p>Deine Lieblingskombi fehlt? Trag sie hier ein.</p>
+        <form id="eigene-form" autocomplete="off">
+          <label>Name <input name="name" maxlength="40" required></label>
+          <label>Zutaten, mit Komma getrennt <input name="zutaten" maxlength="300" required placeholder="Kartoffeln, Trüffelöl, Raclettekäse"></label>
+          <label class="haken"><input type="checkbox" name="suess"> Das ist ein süßes Pfännchen</label>
+          <button class="knopf">Hinzufügen</button>
+        </form>
+        <ul class="karten" id="eigene-liste"></ul>
+      </section>
+
+      <section class="panel" id="senden" aria-labelledby="senden-titel">
+        <h2 id="senden-titel">Auswahl senden</h2>
+        <form id="senden-form" autocomplete="off">
+          <div class="feldreihe">
+            <label>Dein Name <input name="name" maxlength="30" autocomplete="given-name" required></label>
+            <label>Unverträglichkeiten (freiwillig) <input name="hinweis" maxlength="120" placeholder="z. B. Nüsse"></label>
+          </div>
+          <div class="knopfreihe">
+            <button class="knopf knopf--haupt" value="teilen">Auswahl senden</button>
+            <button class="knopf" value="kopieren">Link kopieren</button>
+            <button class="knopf" value="datei">Als Datei speichern</button>
+            <button class="knopf" value="finale">In mein Finale übernehmen</button>
+          </div>
+          <p class="klein">Schick den Link an die Person, die den Abend plant. Wenn du später etwas änderst, sende ihn einfach noch einmal.</p>
+        </form>
+      </section>
+      <div class="tablett glas" id="tablett" hidden>
+        <p id="tablett-text" aria-live="polite"></p>
+        <button class="knopf knopf--haupt" id="zum-senden">Weiter</button>
+      </div>
+    </section>
+
+    <!-- Finale -->
+    <section data-seite="finale" hidden>
+      <h1 id="finale-titel">Finale</h1>
+      <section class="panel" aria-labelledby="sammeln-titel">
+        <h2 id="sammeln-titel">Antworten einsammeln</h2>
+        <p>Füge die Nachrichten deiner Gäste hier ein, gern mehrere auf einmal. Einzelne Links kannst du auch direkt öffnen.</p>
+        <form id="sammeln-form">
+          <label for="sammeln-text" class="unsichtbar">Nachrichten oder Links</label>
+          <textarea id="sammeln-text" rows="3" placeholder="Nachrichten oder Links einfügen"></textarea>
+          <div class="knopfreihe">
+            <button class="knopf knopf--haupt">Übernehmen</button>
+            <label class="knopf">Dateien laden<input type="file" id="sammeln-datei" class="unsichtbar" multiple accept=".txt,text/plain"></label>
+          </div>
+        </form>
+        <ul class="gaeste" id="gaeste"></ul>
+      </section>
+
+      <p class="panel leer" id="finale-leer">Sobald die erste Antwort da ist, erscheinen hier Rezepte, Einkaufsliste und Speisekarte.</p>
+      <div id="ergebnis" hidden>
+        <section class="panel" aria-labelledby="runde-titel">
+          <h2 id="runde-titel">Eure Runde</h2>
+          <div class="regler">
+            <div class="zaehler" data-zaehler="personen"><span id="z-personen">Personen</span>
+              <button type="button" data-schritt="-1" aria-label="Eine Person weniger">−</button><output aria-labelledby="z-personen"></output><button type="button" data-schritt="1" aria-label="Eine Person mehr">+</button></div>
+            <div class="zaehler" data-zaehler="budget"><span id="z-budget">Pfännchen pro Person</span>
+              <button type="button" data-schritt="-1" aria-label="Ein Pfännchen weniger">−</button><output aria-labelledby="z-budget"></output><button type="button" data-schritt="1" aria-label="Ein Pfännchen mehr">+</button></div>
+          </div>
+          <p id="runde-text"></p>
+          <div id="hinweise"></div>
+          <div class="grills" id="grills"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="rezepte-titel">
+          <h2 id="rezepte-titel">Rezepte</h2>
+          <p id="rezepte-text"></p>
+          <button class="knopf" id="einzelne-streichen" type="button"></button>
+          <ol class="rang" id="rang"></ol>
+          <details class="vorbereitung"><summary>Das könnt ihr vorbereiten</summary><dl id="vorbereitung"></dl></details>
+        </section>
+
+        <section class="panel" aria-labelledby="einkauf-titel">
+          <h2 id="einkauf-titel">Einkaufsliste</h2>
+          <p id="einkauf-text"></p>
+          <div id="einkauf" class="einkauf"></div>
+          <form id="extra-form" class="extra" autocomplete="off">
+            <label>Noch etwas? <input name="text" maxlength="60" placeholder="Getränke, Brot, Salat" required></label>
+            <button class="knopf">Ergänzen</button>
+          </form>
+          <div class="knopfreihe">
+            <button class="knopf knopf--haupt" type="button" data-aktion="liste-teilen">Liste teilen</button>
+            <button class="knopf" type="button" data-aktion="liste-drucken">Liste drucken</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="karte-titel">
+          <h2 id="karte-titel">Speisekarte</h2>
+          <p>Für den Tisch, mit allen Pfännchen und ihren Zutaten. Im Druckfenster kannst du sie auch als PDF sichern.</p>
+          <div class="knopfreihe">
+            <button class="knopf knopf--haupt" type="button" data-aktion="karte-drucken">Speisekarte drucken</button>
+            <button class="knopf" type="button" data-aktion="karte-teilen">Speisekarte teilen</button>
+          </div>
+        </section>
+        <div class="knopfreihe knopfreihe--ende">
+          <button class="knopf" type="button" data-aktion="sichern">Alle Antworten sichern</button>
+          <button class="knopf" type="button" data-aktion="leeren">Finale leeren</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hilfe -->
+    <section data-seite="hilfe" hidden>
+      <h1>Kurzanleitung</h1>
+      <div class="zwei">
+        <article class="panel">
+          <h2>Für Gäste</h2>
+          <ol class="schritte">
+            <li><b>Einladung öffnen</b> und angeben, was du isst.</li>
+            <li><b>Pfännchen antippen</b>, die du magst. Mit dem Herz markierst du Favoriten, sie zählen doppelt. Eigene Ideen trägst du unter der Liste ein.</li>
+            <li><b>Auswahl senden</b>: Namen eintragen und den Link an die Person schicken, die den Abend plant.</li>
+          </ol>
+        </article>
+        <article class="panel">
+          <h2>Für die Planung</h2>
+          <ol class="schritte">
+            <li><b>Einladung teilen</b>: auf der Startseite Anlass und Datum eintragen und den Link in eure Gruppe schicken.</li>
+            <li><b>Selbst abstimmen</b> und die eigene Auswahl mit „In mein Finale übernehmen“ dazulegen.</li>
+            <li><b>Antworten einsammeln</b>: Links antippen oder alle Nachrichten im Finale einfügen.</li>
+            <li><b>Runde festlegen</b>: Personenzahl prüfen und Rezepte streichen, die kaum jemand will.</li>
+            <li><b>Einkaufen und drucken</b>: Einkaufsliste teilen, Speisekarte auf den Tisch legen.</li>
+          </ol>
+        </article>
+      </div>
+      <div class="panel fragen">
+        <h2>Gut zu wissen</h2>
+        <details><summary>Wie werden die Mengen berechnet?</summary><p>Jede Person bekommt gleich viele Pfännchen, am Anfang sind es 7. Sie verteilen sich auf ihre Auswahl, Favoriten doppelt. Höchstens eines davon ist süß. Wer nicht geantwortet hat, zählt mit dem Durchschnitt der Gruppe. Eingekauft wird in ganzen Packungen.</p></details>
+        <details><summary>Wo werden meine Daten gespeichert?</summary><p>Nur in deinem Browser. Deine Auswahl steckt im Link oder in der Datei, die du selbst verschickst. Wer den Link bekommt, kann Namen, Auswahl und Unverträglichkeiten lesen.</p></details>
+        <details><summary>Eine Antwort lässt sich nicht einlesen</summary><p>Meist wurde der Link beim Kopieren abgeschnitten. Kopiere die ganze Nachricht oder lass dir die Auswahl als Datei schicken.</p></details>
+        <details><summary>Ich möchte meine Auswahl ändern</summary><p>Ändere sie im selben Browser und sende sie noch einmal. Die neue Fassung ersetzt die alte.</p></details>
+        <details><summary>Ich will das Finale auf einem anderen Gerät öffnen</summary><p>Tippe unten im Finale auf „Alle Antworten sichern“ und lade die Datei auf dem anderen Gerät im Finale wieder ein. Personenzahl und gestrichene Rezepte stellst du dort neu ein.</p></details>
+        <details><summary>Worauf muss ich bei Allergien achten?</summary><p>Die Angaben bei den Rezepten sind eine Orientierung und können je nach Produkt abweichen. Prüfe immer die Packung. Manche Käsesorten enthalten tierisches Lab und sind deshalb nicht streng vegetarisch.</p></details>
+        <details><summary>Rohes Fleisch und Fisch am Tisch</summary><p>Gare beides vollständig auf der heißen Platte oder in der Küche vor. Nimm für Rohes eigenes Besteck und eigene Teller.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <p class="meldung glas" id="meldung" role="status" hidden></p>
+  <dialog class="panel" id="link-dialog">
+    <h2>Link kopieren</h2>
+    <p>Das automatische Kopieren hat nicht geklappt. Markiere den Text und kopiere ihn selbst.</p>
+    <textarea rows="5" readonly aria-label="Text zum Kopieren"></textarea>
+    <form method="dialog"><button class="knopf knopf--haupt">Schließen</button></form>
+  </dialog>
+  <div id="druck" aria-hidden="true"></div>
+</body>
+</html>
